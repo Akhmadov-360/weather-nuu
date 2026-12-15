@@ -9,9 +9,10 @@ describe('the advice contract', () => {
     expect(VentilationAdviceSchema.safeParse(example.advice).success).toBe(true);
   });
 
-  it('refuses an outdoor value that is not marked as a model, and an unknown verdict', () => {
+  it('accepts the outdoor dust from the street sensor (no link) or from the model, refuses another kind, and an unknown verdict', () => {
     const outside = example.advice.outside as object;
-    expect(VentilationAdviceSchema.safeParse({ ...example.advice, outside: { ...outside, kind: 'sensor' } }).success).toBe(false);
+    expect(VentilationAdviceSchema.safeParse({ ...example.advice, outside: { ...outside, kind: 'sensor', source: 'Street sensor (Plantower PMS)', attributionUrl: null } }).success).toBe(true);
+    expect(VentilationAdviceSchema.safeParse({ ...example.advice, outside: { ...outside, kind: 'station' } }).success).toBe(false);
     expect(VentilationAdviceSchema.safeParse({ ...example.advice, verdict: 'maybe' }).success).toBe(false);
   });
 
