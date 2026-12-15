@@ -24,3 +24,9 @@ tsconfig.node.tsbuildinfo
 
 # макеты визуального помощника для обсуждения дизайна
 .superpowers/
+
+# навыки для ИИ-помощника (сторонние, нужны только локально)
+.agents/skills/animate-ui/
+
+# одноразовый инструмент проверки миграции на Tailwind v4 (в истории git остаётся)
+scripts/style-snapshot/
