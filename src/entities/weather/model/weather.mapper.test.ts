@@ -47,7 +47,7 @@ describe('mapWeatherLatest', () => {
     expect(result.pm10).toBe(45);
   });
 
-  it('keeps null dust values as null, not 0 (Street has no dust sensor)', () => {
+  it('keeps null dust values as null, not 0 (older Street readings have no dust)', () => {
     const result = mapWeatherLatest({ fusedTemp: 18, recordedAt: '2026-10-10T12:00:00.000Z', pm25: null, pm10: null });
     expect(result.pm25).toBeNull();
     expect(result.pm10).toBeNull();

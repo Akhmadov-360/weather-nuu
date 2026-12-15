@@ -109,8 +109,7 @@ export function useWeatherHistoryCustomRangeQuery(
 
 /**
  * 24 h PM2.5 mean for the dust card's secondary line. Uses the server
- * aggregate instead of the live cache, which is trimmed to ~4 h. Only the
- * Room device has a dust sensor, so Street never fires the request. A failed
+ * aggregate instead of the live cache, which is trimmed to ~4 h. A failed
  * request leaves the data empty and the card falls back to "not enough
  * data" without touching the 10-minute block.
  */
