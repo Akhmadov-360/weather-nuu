@@ -29,7 +29,7 @@ function waitText(hours: number, t: (key: string, o: { count: number }) => strin
 /**
  * Advice on the window of the auditorium, in the shape of the cards of the sensors: the verdict in large type, the reason
  * under it, the three numbers it stands on. What is not measured is said in the (i) of the card, not on the face of it: the
- * dust outside is a model estimate (the Street kit has no dust sensor), and the speed of air exchange is a literature value
+ * dust outside is a model estimate only when the Street dust sensor is silent (otherwise it is the sensor), and the speed of air exchange is a literature value
  * until the readings of the room give a measured one. If the request fails the card is not shown: the dashboard works without it.
  */
 export function VentilationCard({ enabled }: { enabled: boolean }): React.JSX.Element | null {
@@ -57,12 +57,15 @@ export function VentilationCard({ enabled }: { enabled: boolean }): React.JSX.El
       label={t('ventilation_title')}
       hint={
         <InfoHint label={t('ventilation_info_label')}>
-          {advice.outside ? (
+          {advice.outside?.kind === 'sensor' ? <p>{t('ventilation_sensor_note')}</p> : null}
+          {advice.outside?.kind === 'model' ? (
             <p>
               {t('ventilation_model_note')}{' '}
-              <a href={advice.outside.attributionUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-                {t('ventilation_model_credit')}
-              </a>
+              {advice.outside.attributionUrl ? (
+                <a href={advice.outside.attributionUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                  {t('ventilation_model_credit')}
+                </a>
+              ) : null}
             </p>
           ) : null}
           {advice.predicted !== null && advice.lambda.source === 'prior' ? <p>{t('ventilation_prior_note')}</p> : null}
@@ -80,7 +83,7 @@ export function VentilationCard({ enabled }: { enabled: boolean }): React.JSX.El
         <p className="text-[11px] text-muted-themed">{t('ventilation_units')}</p>
         <dl className="mt-2 grid grid-cols-3 gap-3">
           <Stat caption={t('ventilation_stat_inside')} value={advice.inside ? formatDust(advice.inside.pm25, language) : dash} />
-          <Stat caption={t('ventilation_stat_outside')} value={advice.outside ? formatDust(advice.outside.pm25, language) : dash} />
+          <Stat caption={t(advice.outside?.kind === 'model' ? 'ventilation_stat_outside_model' : 'ventilation_stat_outside')} value={advice.outside ? formatDust(advice.outside.pm25, language) : dash} />
           <Stat caption={t('ventilation_stat_expected', { minutes: advice.horizonMinutes })} value={advice.predicted !== null ? formatDust(advice.predicted, language) : dash} note={range} />
         </dl>
       </div>

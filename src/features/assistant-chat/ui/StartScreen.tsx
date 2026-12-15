@@ -10,7 +10,7 @@ import { AirOrb } from './AirOrb';
 
 type Suggestion = { key: string; Icon: LucideIcon };
 
-/** The questions to start with are about the sensor of the page the visitor is on: the street has no dust sensor. */
+/** The questions to start with are about the sensor of the page the visitor is on: the questions differ by page. */
 const SUGGESTIONS: Record<AssistantContext, Suggestion[]> = {
   room: [
     { key: 'assistant_suggest_1', Icon: Thermometer },

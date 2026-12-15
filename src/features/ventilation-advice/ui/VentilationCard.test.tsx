@@ -49,7 +49,7 @@ describe('VentilationCard', () => {
     state = { data: advice() };
     render(<VentilationCard enabled />);
     expect(screen.getByText('Откройте окно')).toBeTruthy();
-    expect(screen.getByText(/На улице воздух чище, чем в аудитории \(по модели\)/)).toBeTruthy();
+    expect(screen.getByText(/На улице воздух чище, чем в аудитории\./)).toBeTruthy();
     expect(screen.getByText('Пыль PM2.5, мкг/м³')).toBeTruthy();
     expect(screen.getByText('48,2')).toBeTruthy();
     expect(screen.getByText('14,1')).toBeTruthy();
@@ -67,6 +67,17 @@ describe('VentilationCard', () => {
     expect(hint.getAttribute('aria-label')).toBe('О данных карточки');
     expect(hint.textContent).toMatch(/модельная оценка, не измерение/);
     expect(hint.textContent).toMatch(/Совет не является медицинской рекомендацией/);
+  });
+
+  it('says the dust outside is measured by the street sensor, with no model mark and no link, when it is', () => {
+    state = { data: advice({ outside: { pm25: 30, at: NOW, kind: 'sensor', source: 'Street sensor (Plantower PMS)', attributionUrl: null } }) };
+    render(<VentilationCard enabled />);
+    expect(screen.getByText('На улице')).toBeTruthy();
+    expect(screen.queryByText('На улице (модель)')).toBeNull();
+    const hint = screen.getByTestId('hint').textContent ?? '';
+    expect(hint).toMatch(/измеряет наш уличный датчик/);
+    expect(hint).not.toMatch(/модельная оценка/);
+    expect(screen.queryByRole('link')).toBeNull();
   });
 
   it('links the source of the model data, safely, as its licence asks', () => {
@@ -145,10 +156,10 @@ describe('VentilationCard', () => {
     await i18n.changeLanguage('en');
     render(<VentilationCard enabled />);
     expect(screen.getByText('Better keep the window shut')).toBeTruthy();
-    expect(screen.getByText('The air outside is bad (by the model).')).toBeTruthy();
+    expect(screen.getByText('The air outside is bad.')).toBeTruthy();
     cleanup();
     await i18n.changeLanguage('uz');
     render(<VentilationCard enabled />);
-    expect(screen.getByText('Ko‘chada havo yomon (model bo‘yicha).')).toBeTruthy();
+    expect(screen.getByText('Ko‘chadagi havo yomon.')).toBeTruthy();
   });
 });

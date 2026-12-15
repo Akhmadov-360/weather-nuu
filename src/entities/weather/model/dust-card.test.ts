@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildDustCardModel } from './dust-card';
-import type { WeatherHistoryItem } from './weather.types';
+import { SENSORS_BY_SOURCE, type WeatherHistoryItem } from './weather.types';
 
 const NOW = Date.parse('2026-10-10T12:00:00Z');
 const STEP = 5_000;
@@ -13,9 +13,14 @@ function points(count: number, pm25: number | null, pm10: number | null = null, 
 }
 
 describe('buildDustCardModel', () => {
-  it('street never shows dust, even if the history carries values', () => {
+  it('street has a dust sensor now: it is ready with enough points, like the room', () => {
     const m = buildDustCardModel({ source: 'street', history: points(120, 12.5), dayMean: null, nowMs: NOW });
-    expect(m).toEqual({ kind: 'no_sensor' });
+    expect(m.kind).toBe('ready');
+  });
+
+  it('street with only the old readings that have no dust says no data, not zero', () => {
+    const m = buildDustCardModel({ source: 'street', history: points(120, null), dayMean: null, nowMs: NOW });
+    expect(m).toEqual({ kind: 'no_data', lastSeen: null });
   });
 
   it('room with 59 points in the window has no usable reading and reports when dust was last seen', () => {
@@ -59,5 +64,12 @@ describe('buildDustCardModel', () => {
     const m = buildDustCardModel({ source: 'room', history: points(60, 12.5), dayMean: undefined, nowMs: NOW });
     expect(m.kind).toBe('ready');
     expect(m.kind === 'ready' && m.day).toBeNull();
+  });
+});
+
+describe('SENSORS_BY_SOURCE', () => {
+  it('offers the dust charts on both pages, the room and the street', () => {
+    expect(SENSORS_BY_SOURCE.room).toEqual(expect.arrayContaining(['pm25', 'pm10']));
+    expect(SENSORS_BY_SOURCE.street).toEqual(expect.arrayContaining(['pm25', 'pm10']));
   });
 });

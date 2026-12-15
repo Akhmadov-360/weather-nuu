@@ -8,13 +8,14 @@ export function isScaleSensor(sensor: SensorType): sensor is ScaleSensor {
 }
 
 /**
- * What each source physically has. Only the Room device carries the dust
- * sensor (Plantower PMS); Street's readings never include dust, so its
- * charts and cards must not offer it.
+ * What each source physically has. Both devices carry a dust sensor
+ * (Plantower PMS): Room from the start, Street since December 2026. Older
+ * Street readings have no dust (null), which the charts show as a gap and the
+ * dust card as "not enough data", never as zero.
  */
 export const SENSORS_BY_SOURCE: Record<'room' | 'street', SensorType[]> = {
   room: ['temp', 'hum', 'press', 'pm25', 'pm10', 'mq5', 'mq3'],
-  street: ['temp', 'hum', 'press', 'mq5', 'mq3'],
+  street: ['temp', 'hum', 'press', 'pm25', 'pm10', 'mq5', 'mq3'],
 };
 
 export type WeatherLatest = {

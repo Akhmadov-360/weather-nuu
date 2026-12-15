@@ -29,7 +29,7 @@ export const VentilationAdviceSchema = z.object({
   computedAt: Instant,
   inside: z.object({ pm25: z.number(), at: Instant }).nullable(),
   outside: z
-    .object({ pm25: z.number(), at: Instant, kind: z.literal('model'), source: z.string(), attributionUrl: z.string().url() })
+    .object({ pm25: z.number(), at: Instant, kind: z.enum(['sensor', 'model']), source: z.string(), attributionUrl: z.string().url().nullable() })
     .nullable(),
   outsideTemp: z.number().nullable(),
   horizonMinutes: z.number().int().positive(),
