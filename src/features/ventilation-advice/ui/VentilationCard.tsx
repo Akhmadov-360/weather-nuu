@@ -29,7 +29,7 @@ function waitText(hours: number, t: (key: string, o: { count: number }) => strin
 /**
  * Advice on the window of the auditorium, in the shape of the cards of the sensors: the verdict in large type, the reason
  * under it, the three numbers it stands on. What is not measured is said in the (i) of the card, not on the face of it: the
- * dust outside is a model estimate (the Street kit has no dust sensor), and the speed of air exchange is a literature value
+ * dust outside is a model estimate (the model of the city air, not yet the Street sensor), and the speed of air exchange is a literature value
  * until the readings of the room give a measured one. If the request fails the card is not shown: the dashboard works without it.
  */
 export function VentilationCard({ enabled }: { enabled: boolean }): React.JSX.Element | null {

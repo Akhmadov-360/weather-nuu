@@ -14,7 +14,7 @@
   "ventilation_reason_forecast_better": "По прогнозу улица скоро станет чище.",
   "ventilation_reason_no_outdoor_data": "Нет данных о пыли на улице.",
   "ventilation_reason_no_indoor_data": "Датчик аудитории не передаёт данные.",
-  "ventilation_model_note": "Пыль на улице: модельная оценка, не измерение (у уличного комплекта нет датчика пыли).",
+  "ventilation_model_note": "Пыль на улице: модельная оценка, не измерение (модель воздуха города, не наш уличный датчик).",
   "ventilation_model_credit": "CAMS через Open-Meteo",
   "ventilation_prior_note": "Скорость воздухообмена взята из литературы осторожной оценкой: в этой аудитории её ещё не измеряли.",
   "ventilation_disclaimer": "Совет не является медицинской рекомендацией.",
